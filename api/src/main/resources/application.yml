@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 82
 
 spring:
   application:
@@ -8,7 +8,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/lingpei?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
     username: root
-    password: root
+    password: Root@1234567
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   data:
@@ -21,15 +21,34 @@ spring:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: Asia/Shanghai
 
+  flyway:
+    enabled: false
+
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+jwt:
+  secret: ySkd5T3zK7mXp9Qn2Rb4Wv6Yh8Ja0Cg1Fl3UoIiAwEeBqNcDrGtHuVxLfPsMjO
+  expiration: 86400000
+
 mybatis-plus:
   mapper-locations: classpath:mapper/*.xml
-  type-aliases-package: com.lingpei.model.entity
+  type-aliases-package: com.lingpei.system.entity,com.lingpei.auth.model,com.lingpei.common.model
   global-config:
     db-config:
-      id-type: auto
+      id-type: assign_uuid
       logic-delete-field: deleted
       logic-delete-value: 1
       logic-not-delete-value: 0
   configuration:
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} [%X{requestId}] [%X{ip}] - %msg%n"
+  charset:
+    console: UTF-8

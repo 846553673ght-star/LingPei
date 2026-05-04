@@ -1,6 +1,6 @@
 <template>
   <el-container style="height: 100vh">
-    <el-header style="display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #dcdfe6">
+    <el-header style="display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--lp-border-color)">
       <h2>灵配 LingPei</h2>
     </el-header>
     <el-main style="display: flex; align-items: center; justify-content: center; flex-direction: column">

@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/lingPeiApi/v1")
 public class HealthController {
 
     @GetMapping("/health")
